@@ -103,8 +103,8 @@ class WithholdingTax
         $handle = fopen(self::filePath($year, $canton), 'r');
         $arr = [];
         while (($buffer = fgets($handle)) !== false) {
-            $code = substr($buffer, 6+$offset, $length);
-            if (! in_array($code, $arr)) {
+            $code = trim(substr($buffer, 6+$offset, $length));
+            if (! in_array($code, $arr) && strlen($code) === $length) {
                 $arr[] = $code;
             }
         }
