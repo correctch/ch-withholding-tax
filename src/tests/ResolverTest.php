@@ -38,5 +38,10 @@ class ResolverTest extends TestCase
     {
         $out = WithholdingTax::getCodesForCanton(2024, Canton::LU);
         $this->assertIsArray($out);
+        $this->assertContains('A0N', $out);
+
+        $out = WithholdingTax::getCategoriesForCanton(2024, Canton::LU);
+        $this->assertIsArray($out);
+        $this->assertContains('A', $out);
     }
 }

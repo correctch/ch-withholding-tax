@@ -90,10 +90,20 @@ class WithholdingTax
 
     public static function getCodesForCanton(int $year, Canton $canton): array
     {
+        return self::getUniqueCodesForCanton($year, $canton);
+    }
+
+    public static function getCategoriesForCanton(int $year, Canton $canton): array
+    {
+        return self::getUniqueCodesForCanton($year, $canton, length: 1);
+    }
+
+    private static function getUniqueCodesForCanton(int $year, Canton $canton, int $offset = 0, int $length = 3): array
+    {
         $handle = fopen(self::filePath($year, $canton), 'r');
         $arr = [];
         while (($buffer = fgets($handle)) !== false) {
-            $code = trim(substr($buffer, 6, 10));
+            $code = substr($buffer, 6+$offset, $length);
             if (! in_array($code, $arr)) {
                 $arr[] = $code;
             }
